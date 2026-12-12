@@ -2,6 +2,9 @@
 
 Lures for Minecraft 26.4 and 26.3 (Fabric). Requires Fabric Loader 0.20.1+, Fabric API and Java 25.
 
+## 0.1.7 (2026-12-13)
+- **New recipe**: the lead on top of two wooden fences, in a column, like a post. Still makes two.
+
 ## 0.1.6 (2026-12-12)
 - **Redstone switches a lure on and off**: with no redstone attached a lure is always on, as before. Attach redstone (a redstone torch on the head, or a line, lever, button, plate, repeater... next to or under the base) and it only calls while it has a signal, reaching twice as far while on. Switched off, it lets go of the mob it was calling. Right-clicking shows when it's off.
 - **Calls every 15 seconds** (was 30).
