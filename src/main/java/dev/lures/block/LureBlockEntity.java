@@ -44,7 +44,7 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 	/** A lit redstone torch on the head doubles every frame's reach (owner, 2026-12-12). */
 	public static final int BOOST = 2;
 	public static final int MAX_HEIGHT = 4;
-	public static final int PERIOD = 600; // 30 s between calls
+	public static final int PERIOD = 300; // 15 s between calls (owner, 2026-12-12; was 30 s)
 	private static final int ARRIVED = 3;
 	private static final int PATIENCE = 400; // 20 s to make headway
 	private static final int GIVE_UP_FOR = 6000; // 5 min
@@ -123,13 +123,38 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 	}
 
 	/**
-	 * Boosted (double reach): a lit redstone torch standing on the head, or redstone power into the base (a redstone
-	 * line, lever, button... into the bottom post; owner, 2026-12-12). Either one; they don't stack.
+	 * Redstone (owner, 2026-12-12): a lure with no redstone attached is always on. With redstone attached (a redstone
+	 * torch on the head, or a redstone line, lever, button, plate, repeater, redstone block... next to or under the base)
+	 * it's on only while it has a signal, and then it also reaches twice as far.
 	 */
-	private boolean boosted(List<LureBlockEntity> stack) {
+	private boolean redstoneAttached(List<LureBlockEntity> stack) {
+		BlockPos base = stack.get(0).worldPosition;
+		if (level.getBlockState(stack.get(stack.size() - 1).worldPosition.above()).is(net.minecraft.world.level.block.Blocks.REDSTONE_TORCH)) {
+			return true;
+		}
+		for (Direction d : Direction.values()) {
+			if (d != Direction.UP && level.getBlockState(base.relative(d)).isSignalSource()) {
+				return true;
+			}
+		}
+		return level.hasNeighborSignal(base); // e.g. powered through a solid block next to it
+	}
+
+	/** Has a signal: a lit redstone torch on the head, or redstone power into the base. */
+	private boolean powered(List<LureBlockEntity> stack) {
 		BlockState above = level.getBlockState(stack.get(stack.size() - 1).worldPosition.above());
 		boolean torch = above.is(net.minecraft.world.level.block.Blocks.REDSTONE_TORCH) && above.getValue(net.minecraft.world.level.block.RedstoneTorchBlock.LIT);
 		return torch || level.hasNeighborSignal(stack.get(0).worldPosition);
+	}
+
+	/** Switched off: redstone is attached but there's no signal. */
+	private boolean off(List<LureBlockEntity> stack) {
+		return redstoneAttached(stack) && !powered(stack);
+	}
+
+	/** Double reach: on by redstone. */
+	private boolean boosted(List<LureBlockEntity> stack) {
+		return powered(stack);
 	}
 
 	/** Frames on the stack with nothing in them: each one amplifies every item group (owner, 2026-12-12). */
@@ -145,7 +170,7 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 		return n;
 	}
 
-	/** Reach for an item group: 8 blocks per frame holding that item and per empty frame, up to 32; doubled by a torch. */
+	/** Reach for an item group: 8 blocks per frame holding that item and per empty frame, up to 32; doubled by redstone. */
 	private int range(List<LureBlockEntity> stack, int frames) {
 		return Math.min(MAX_RANGE, RANGE_PER_FRAME * (frames + emptyFrames(stack))) * (boosted(stack) ? BOOST : 1);
 	}
@@ -155,6 +180,13 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 	void serverTick(ServerLevel level, BlockPos pos) {
 		long now = level.getGameTime();
 		if (now % 20 != 0 || !isBottom()) {
+			return;
+		}
+		if (off(stack())) {
+			if (called != null && level.getEntity(called) instanceof net.minecraft.world.entity.Mob m) {
+				dev.lures.ai.LureGoal.release(m); // switched off: let it go
+			}
+			called = null;
 			return;
 		}
 		if (called != null && !keepCalling(level, pos, now)) {
@@ -224,6 +256,9 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 		List<LureBlockEntity> stack = stack();
 		Map<Item, Integer> g = groups(stack);
 		Component age = Component.translatable(stack.size() >= 2 ? "status.lures.lure_adults" : "status.lures.lure_young");
+		if (off(stack)) {
+			return Component.translatable("status.lures.lure_off", age);
+		}
 		if (g.isEmpty()) {
 			return Component.translatable("status.lures.lure_no_frames", age);
 		}
