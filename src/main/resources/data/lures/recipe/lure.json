@@ -1,10 +1,14 @@
 {
-  "type": "minecraft:crafting_shapeless",
+  "type": "minecraft:crafting_shaped",
   "category": "misc",
-  "ingredients": [
-    "minecraft:lead",
-    "#minecraft:wooden_fences",
-    "#minecraft:wooden_fences"
+  "key": {
+    "L": "minecraft:lead",
+    "F": "#minecraft:wooden_fences"
+  },
+  "pattern": [
+    "L",
+    "F",
+    "F"
   ],
   "result": {
     "id": "lures:lure",

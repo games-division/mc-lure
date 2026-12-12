@@ -28,6 +28,8 @@ pause) are copied into each mod. With both installed they cooperate through ordi
   skeleton / stray / bogged (not bone: the wolf's key); string spider / cave spider; ender pearl enderman; blaze rod; magma cream; phantom
   membrane. Animal key items win (slime ball = frog, spider eye = armadillo). A mob with a target ignores the lure.
 - No sneaking needed: lures have no storage, so a plain click stacks posts and fits frames.
+- **Recipe** (owner, 2026-12-13; 0.1.7): a column, lead on top of two wooden fences, makes 2 (was shapeless; owner:
+  "lazy... it should be vertical").
 
 ## 3. Open
 
