@@ -2,24 +2,30 @@
 Draw the Lures icon: a two-high lure (post and head, frames on the head) on a grass patch under a sky, sound waves
 ringing out from its head, and a few mobs (creeper, pig, sheep) turned to face it. Minecraft-style isometric voxels;
 all original pixel art.
-Usage: uv run --with pillow python -I tools/draw_icon.py <out.png>
+Usage: uv run --with pillow python -I tools/draw_icon.py <out.png>   (writes <out>.png at 1024 px and <out>-512.png)
 """
 import random
 import sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
-S = 3  # half the width of a voxel's top diamond
-W = H = 256
+S = 12  # half the width of a voxel's top diamond (drawn at full size: no upscaling)
+W = H = 1024
 vox = {}  # (x, y, z) -> (r, g, b)
 
 def rng(*k):
     return random.Random(hash(k) & 0xffffffff)
 
+def cartoon(c, k=1.25):
+    # More saturated and a touch brighter (cartoon look).
+    m = sum(c) / 3
+    return tuple(max(0, min(255, int(m + (v - m) * k + 10))) for v in c)
+
 def fill(x0, y0, z0, x1, y1, z1, pal, noise=True):
+    pal = [cartoon(c) for c in pal[:2]]  # two tones only: flatter, cleaner surfaces
     for x in range(x0, x1):
         for y in range(y0, y1):
             for z in range(z0, z1):
-                vox[(x, y, z)] = rng(x, y, z).choice(pal) if noise else pal[0]
+                vox[(x, y, z)] = (pal[0] if rng(x, y, z).random() < 0.8 else pal[1]) if noise else pal[0]
 
 def paint(x, y, z, c):
     vox[(x, y, z)] = c
@@ -80,9 +86,12 @@ def pig(x, z):
         for b in range(6, 8):
             paint(x + 13, G + b, z + a, (214, 120, 128))          # snout
     paint(x + 13, G + 6, z + 3, (120, 60, 70)); paint(x + 13, G + 6, z + 4, (120, 60, 70))
-    for a in (1, 6):
-        paint(x + 12, G + 9, z + a, (20, 20, 20))                 # eyes
-        paint(x + 12, G + 9, z + a + (1 if a == 1 else -1), (240, 240, 240))
+    for a in (1, 6):                                              # big round eyes
+        o = 1 if a == 1 else -1
+        for b in (8, 9):
+            paint(x + 13, G + b, z + a, (24, 24, 24))
+            paint(x + 13, G + b, z + a + o, (250, 250, 250))
+        paint(x + 13, G + 9, z + a, (250, 250, 250))              # catchlight
 
 def sheep(x, z):
     WOOL = [(236, 236, 230), (222, 222, 216), (246, 246, 240)]
@@ -92,20 +101,26 @@ def sheep(x, z):
     fill(x - 1, G + 4, z - 1, x + 9, G + 11, z + 9, WOOL)         # fleece (facing +x: head at the +x end)
     fill(x + 9, G + 7, z + 1, x + 13, G + 13, z + 7, WOOL)
     fill(x + 13, G + 7, z + 2, x + 14, G + 12, z + 6, GREY)        # face
-    paint(x + 13, G + 10, z + 2, (20, 20, 20)); paint(x + 13, G + 10, z + 5, (20, 20, 20))
+    for zz, o in ((2, 1), (5, -1)):                              # big round eyes
+        for b in (9, 10):
+            paint(x + 13, G + b, z + zz, (24, 24, 24))
+            paint(x + 13, G + b, z + zz + o, (250, 250, 250))
+        paint(x + 13, G + 10, z + zz, (250, 250, 250))
 
 creeper(34, 6, "z")  # back right, facing +z (towards the lure)
 pig(0, 12)           # left, facing +x
 sheep(6, 34)         # front left, facing +x
 
-def render():
+def render(only=None):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    ox, oy = W // 2 + 2, 112
+    ox, oy = W // 2 + 8, 448
     def pt(x, y, z):
         return (ox + (x - z) * S, oy + (x + z) * S // 2 - y * S)
     shade = {"top": 1.0, "left": 0.8, "right": 0.64}
     for (x, y, z) in sorted(vox, key=lambda v: (v[0] + v[2], v[1])):
+        if only is not None and only((x, y, z)) is False:
+            continue
         c = vox[(x, y, z)]
         def f(k):
             return tuple(int(v * shade[k]) for v in c)
@@ -117,23 +132,41 @@ def render():
             d.polygon([pt(x + 1, y + 1, z), pt(x + 1, y + 1, z + 1), pt(x + 1, y, z + 1), pt(x + 1, y, z)], fill=f("right"))
     return img, pt
 
-img, pt = render()
+ground = lambda v: v[1] < G
+ground_img, pt = render(lambda v: ground(v))
+things_img, _ = render(lambda v: not ground(v))
+
+INK = (34, 26, 22, 255)
+
+def outlined(layer, width):
+    # A bold dark outline round everything drawn on this layer (cartoon style).
+    a = layer.split()[3].point(lambda v: 255 if v else 0)
+    grown = a.filter(ImageFilter.MaxFilter(width * 2 + 1))
+    out = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    out.paste(Image.new("RGBA", layer.size, INK), (0, 0), grown)
+    out.alpha_composite(layer)
+    return out
 # Sound waves: pixel arcs either side of the head, like a bell ringing.
 waves = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 dw = ImageDraw.Draw(waves)
 hx, hy = pt(cx, G + 28, cz)
-for i, (r, a) in enumerate([(30, 255), (44, 200), (58, 140)]):
+for i, (r, a) in enumerate([(120, 255), (176, 200), (232, 140)]):
     box = [hx - r, hy - r, hx + r, hy + r]
-    col = (255, 244, 170, a)
-    dw.arc(box, 145, 215, fill=col, width=4)
-    dw.arc(box, -35, 35, fill=col, width=4)
+    col = (255, 236, 120, a)
+    ink = (34, 26, 22, a)
+    # PIL grows an arc's width inwards from its box: widen the box for the outline so it shows on both edges.
+    for grow, wdt, cc in ((5, 26, ink), (0, 16, col)):
+        bx = [box[0] - grow, box[1] - grow, box[2] + grow, box[3] + grow]
+        dw.arc(bx, 144, 216, fill=cc, width=wdt)
+        dw.arc(bx, -36, 36, fill=cc, width=wdt)
 sky = Image.new("RGBA", (W, H))
 for yy in range(H):
     t = yy / H
     sky.paste((int(92 + 80 * t), int(156 + 60 * t), int(214 + 25 * t), 255), (0, yy, W, yy + 1))
-sky.alpha_composite(img)
+sky.alpha_composite(outlined(ground_img, 6))
+sky.alpha_composite(outlined(things_img, 7))
 sky.alpha_composite(waves)
-# Pixelate the arcs to the voxel grid feel: snap to 2 px.
-sky = sky.resize((W // 2, H // 2), Image.NEAREST).resize((W, H), Image.NEAREST)
-sky.convert("RGB").save(sys.argv[1])
+out = sky.convert("RGB")
+out.save(sys.argv[1])  # 1024 px master
+out.resize((512, 512), Image.LANCZOS).save(sys.argv[1].replace(".png", "-512.png"))
 print("ok")
