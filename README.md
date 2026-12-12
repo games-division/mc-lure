@@ -12,6 +12,10 @@ Minecraft 26.3 · Fabric · requires Fabric API · install on the server **and**
 |---|---|---|
 | **Lure** | A post that stacks like a fence post, with a head block on top. Frames hang on the head. | A lead and two wooden fences make **two** lure posts. |
 
+![Lure recipe](https://raw.githubusercontent.com/games-division/mc-lure/main/docs/recipes/lure.png)
+
+The lead and fences can go anywhere in the crafting grid; any wooden fences work.
+
 - **Stack posts** by clicking the top of a lure with another lure post. The **head** (a small block, just big enough for a frame on each side) always sits on the top post; stacking moves it, and its frames, up.
 - **Height picks the age:**
 
