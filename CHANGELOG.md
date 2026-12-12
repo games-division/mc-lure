@@ -2,6 +2,9 @@
 
 Lures for Minecraft 26.3 (Fabric). Requires Fabric Loader 0.20.1+, Fabric API and Java 25.
 
+## 0.1.3 (2026-12-12)
+- **Redstone into the base boosts a lure**: power the bottom post (a redstone line, lever, button...) and the lure's reach doubles, the same as a lit redstone torch on its head. Either one works; they don't stack.
+
 ## 0.1.2 (2026-12-12)
 - **New icon**: a glowing lure ringing out, with a pig and a creeper looking up at it (512 px).
 

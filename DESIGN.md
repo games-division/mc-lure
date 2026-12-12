@@ -22,7 +22,8 @@ pause) are copied into each mod. With both installed they cooperate through ordi
   each side without overhanging; frames only on the head; stacking moves the head (and its frames) up.
 - **Height picks the age**: 1 high = young, 2+ high = grown.
 - **Frames pick what and how far**: 8 blocks per frame holding a group's item (a chunk across), **empty frames add 8 to
-  every group**, max 32. A **lit redstone torch** on the head doubles reach (64); power its base to switch it off.
+  every group**, max 32. A **lit redstone torch** on the head, or **redstone power into the base** (owner, 2026-12-12: "powered by redstone via a
+  redstone line to its base"), doubles reach (64). Either one; they don't stack.
 - **Hostile mobs by their drop**: gunpowder creeper; rotten flesh zombie / husk / drowned / zombie villager; arrow or
   bone skeleton / stray / bogged; string spider / cave spider; ender pearl enderman; blaze rod; magma cream; phantom
   membrane. Animal key items win (slime ball = frog, spider eye = armadillo). A mob with a target ignores the lure.

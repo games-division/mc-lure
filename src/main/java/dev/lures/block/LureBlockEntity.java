@@ -122,10 +122,14 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 		return g;
 	}
 
-	/** A lit redstone torch standing on the head (the stack's top block). */
+	/**
+	 * Boosted (double reach): a lit redstone torch standing on the head, or redstone power into the base (a redstone
+	 * line, lever, button... into the bottom post; owner, 2026-12-12). Either one; they don't stack.
+	 */
 	private boolean boosted(List<LureBlockEntity> stack) {
 		BlockState above = level.getBlockState(stack.get(stack.size() - 1).worldPosition.above());
-		return above.is(net.minecraft.world.level.block.Blocks.REDSTONE_TORCH) && above.getValue(net.minecraft.world.level.block.RedstoneTorchBlock.LIT);
+		boolean torch = above.is(net.minecraft.world.level.block.Blocks.REDSTONE_TORCH) && above.getValue(net.minecraft.world.level.block.RedstoneTorchBlock.LIT);
+		return torch || level.hasNeighborSignal(stack.get(0).worldPosition);
 	}
 
 	/** Frames on the stack with nothing in them: each one amplifies every item group (owner, 2026-12-12). */
