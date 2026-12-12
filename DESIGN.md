@@ -24,8 +24,8 @@ pause) are copied into each mod. With both installed they cooperate through ordi
 - **Frames pick what and how far**: 8 blocks per frame holding a group's item (a chunk across), **empty frames add 8 to
   every group**, max 32. A **lit redstone torch** on the head, or **redstone power into the base** (owner, 2026-12-12: "powered by redstone via a
   redstone line to its base"), doubles reach (64). Either one; they don't stack.
-- **Hostile mobs by their drop**: gunpowder creeper; rotten flesh zombie / husk / drowned / zombie villager; arrow or
-  bone skeleton / stray / bogged; string spider / cave spider; ender pearl enderman; blaze rod; magma cream; phantom
+- **Hostile mobs by their drop**: gunpowder creeper; rotten flesh zombie / husk / drowned / zombie villager; arrow
+  skeleton / stray / bogged (not bone: the wolf's key); string spider / cave spider; ender pearl enderman; blaze rod; magma cream; phantom
   membrane. Animal key items win (slime ball = frog, spider eye = armadillo). A mob with a target ignores the lure.
 - No sneaking needed: lures have no storage, so a plain click stacks posts and fits frames.
 

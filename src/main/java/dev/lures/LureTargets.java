@@ -19,7 +19,7 @@ import net.minecraft.world.item.Items;
 /**
  * What a lure's framed item calls (owner, 2026-12-12; from Animal Breeder 0.8.0). Animals as frames choose them (their key item, or food they eat);
  * hostile mobs by what they drop, for mob farms and traps. An animal's key item always means the animal (slime balls are
- * the frog's, spider eyes the armadillo's).
+ * the frog's, spider eyes the armadillo's, bones the wolf's: so skeletons are called with arrows).
  */
 public final class LureTargets {
 	private LureTargets() {}
@@ -30,7 +30,6 @@ public final class LureTargets {
 		MONSTERS.put(Items.GUNPOWDER, List.of(EntityTypes.CREEPER));
 		MONSTERS.put(Items.ROTTEN_FLESH, List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.DROWNED, EntityTypes.ZOMBIE_VILLAGER));
 		MONSTERS.put(Items.ARROW, List.of(EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.BOGGED));
-		MONSTERS.put(Items.BONE, List.of(EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.BOGGED));
 		MONSTERS.put(Items.STRING, List.of(EntityTypes.SPIDER, EntityTypes.CAVE_SPIDER));
 		MONSTERS.put(Items.ENDER_PEARL, List.of(EntityTypes.ENDERMAN));
 		MONSTERS.put(Items.BLAZE_ROD, List.of(EntityTypes.BLAZE));
