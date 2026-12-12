@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * What a lure's framed item calls (owner, 2026-12-12; from Animal Breeder 0.8.0). Animals as frames choose them (their key item, or food they eat);
+ * What a lure's framed item calls (owner, 2026-12-12; from Mob Breeder 0.8.0). Animals as frames choose them (their key item, or food they eat);
  * hostile mobs by what they drop, for mob farms and traps. An animal's key item always means the animal (slime balls are
  * the frog's, spider eyes the armadillo's, bones the wolf's: so skeletons are called with arrows).
  */

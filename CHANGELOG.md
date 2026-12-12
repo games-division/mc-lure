@@ -2,6 +2,9 @@
 
 Lures for Minecraft 26.3 (Fabric). Requires Fabric Loader 0.20.1+, Fabric API and Java 25.
 
+## 0.1.5 (2026-12-12)
+- Mentions of Animal Breeder now use its new name, Mob Breeder.
+
 ## 0.1.4 (2026-12-12)
 - **Skeletons are called with arrows only**: a bone is the wolf's key item (and key items always mean their animal), so a bone never called skeletons. The bone entry is gone so the item list matches what lures do.
 

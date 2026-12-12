@@ -114,6 +114,6 @@ Hostile mobs still despawn as normal and still attack players they see; a lure i
 
 ## Works well with
 
-**Animal Breeder**: lure animals through its one-way gates to its breeding and nursery troughs, and run a whole farm that sorts itself.
+**Mob Breeder**: lure animals through its one-way gates to its breeding and nursery troughs, and run a whole farm that sorts itself.
 
 Licence: MPL-2.0.

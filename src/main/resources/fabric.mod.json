@@ -3,7 +3,7 @@
   "id": "lures",
   "version": "${version}",
   "name": "Lures",
-  "description": "Lure posts that call animals and hostile mobs from a distance: pick what with item frames, reach with more frames and a redstone torch. Works with Animal Breeder's troughs and gates.",
+  "description": "Lure posts that call animals and hostile mobs from a distance: pick what with item frames, reach with more frames and a redstone torch. Works with Mob Breeder's troughs and gates.",
   "authors": [
     "The Farm"
   ],

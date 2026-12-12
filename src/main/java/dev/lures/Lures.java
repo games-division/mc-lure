@@ -26,7 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Lures: posts that call animals, and hostile mobs, from a distance. Split out of Animal Breeder (owner, 2026-12-12):
+ * Lures: posts that call animals, and hostile mobs, from a distance. Split out of Mob Breeder (owner, 2026-12-12):
  * the two work together but don't depend on each other.
  */
 public final class Lures implements ModInitializer {

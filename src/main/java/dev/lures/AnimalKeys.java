@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * Each breedable animal's key item (shared with Animal Breeder's frames): in a lure's frame it calls that animal. Every
+ * Each breedable animal's key item (shared with Mob Breeder's frames): in a lure's frame it calls that animal. Every
  * key is unique. Any wool counts as the sheep's key.
  */
 public final class AnimalKeys {
