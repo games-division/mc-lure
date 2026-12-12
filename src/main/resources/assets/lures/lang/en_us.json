@@ -1,0 +1,11 @@
+{
+  "block.lures.lure": "Lure",
+  "itemGroup.lures": "Lures",
+  "status.lures.lure_calling": "now calling a %s, %s blocks away",
+  "status.lures.lure_adults": "grown",
+  "status.lures.lure_young": "young",
+  "status.lures.lure_no_frames": "Lure (calls %s animals): no frames with items yet",
+  "status.lures.lure_calls": "Lure calls %s animals:",
+  "status.lures.lure_group": "[%s: %s blocks]",
+  "status.lures.lure_calls_boosted": "Lure (redstone boost, double reach) calls %s animals:"
+}

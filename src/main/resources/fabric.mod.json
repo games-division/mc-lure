@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "lures",
+  "version": "${version}",
+  "name": "Lures",
+  "description": "Lure posts that call animals and hostile mobs from a distance: pick what with item frames, reach with more frames and a redstone torch. Works with Animal Breeder's troughs and gates.",
+  "authors": [
+    "The Farm"
+  ],
+  "license": "MPL-2.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.lures.Lures"
+    ],
+    "client": [
+      "dev.lures.client.LuresClient"
+    ]
+  },
+  "mixins": [
+    "lures.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

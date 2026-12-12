@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "top=false": {
+      "model": "lures:block/lure_post"
+    },
+    "top=true": {
+      "model": "lures:block/lure_post_top"
+    }
+  }
+}

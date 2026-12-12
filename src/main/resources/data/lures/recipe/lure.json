@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:lead",
+    "#minecraft:wooden_fences",
+    "#minecraft:wooden_fences"
+  ],
+  "result": {
+    "id": "lures:lure",
+    "count": 2
+  }
+}
