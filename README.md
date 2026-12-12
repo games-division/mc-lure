@@ -2,7 +2,7 @@
 
 Ring the dinner bell. A lure is a post that calls animals, or monsters, to it from across your land, one at a time: to round up a herd, pull animals back from another paddock, or bring mobs into your farm or trap.
 
-Minecraft 26.3 · Fabric · requires Fabric API · install on the server **and** every client.
+Minecraft 26.4 (26.3 on the mc-26.3 branch) · Fabric · requires Fabric API · install on the server **and** every client.
 
 ---
 
