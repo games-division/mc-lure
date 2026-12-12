@@ -1,4 +1,5 @@
 """
+(Earlier hand-drawn icon; replaced in 0.1.2 by an image the owner made, art/icon.png.)
 Draw the Lures icon: a two-high lure (post and head, frames on the head) on a grass patch under a sky, sound waves
 ringing out from its head, and a few mobs (a pig and a creeper) stepping towards it. Minecraft-style isometric voxels;
 all original pixel art.

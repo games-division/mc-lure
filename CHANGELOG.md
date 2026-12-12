@@ -2,6 +2,9 @@
 
 Lures for Minecraft 26.3 (Fabric). Requires Fabric Loader 0.20.1+, Fabric API and Java 25.
 
+## 0.1.2 (2026-12-12)
+- **New icon**: a glowing lure ringing out, with a pig and a creeper looking up at it (512 px).
+
 ## 0.1.1 (2026-12-12)
 - **Mod icon**: a lure on a patch of grass, sound waves ringing from its head, with a pig and a creeper stepping towards it, heads tilted up (cartoon pixel art, 512 px).
 
