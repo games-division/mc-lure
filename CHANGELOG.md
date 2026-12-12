@@ -2,6 +2,9 @@
 
 Lures for Minecraft 26.3 (Fabric). Requires Fabric Loader 0.20.1+, Fabric API and Java 25.
 
+## 0.1.1 (2026-12-12)
+- **Mod icon**: a lure on a patch of grass, sound waves ringing from its head, with a sheep, a pig and a creeper turned to face it (pixel art).
+
 ## 0.1.0 (2026-12-12)
 - First version, split out of Animal Breeder (its lure, 0.6.0 to 0.8.0) so it can be used on its own.
 - **Lure**: a post that stacks like a fence post, with a head block on top. One block high it calls young animals, two or more high it calls grown ones. Recipe: a lead and two wooden fences make two lure posts.

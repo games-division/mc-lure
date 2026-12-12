@@ -25,5 +25,6 @@
     "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "icon": "assets/lures/icon.png"
 }
