@@ -7,5 +7,6 @@
   "status.lures.lure_no_frames": "Lure (calls %s animals): no frames with items yet",
   "status.lures.lure_calls": "Lure calls %s animals:",
   "status.lures.lure_group": "[%s: %s blocks]",
+  "status.lures.lure_off": "Lure (calls %s animals) is off: redstone is attached but there's no signal",
   "status.lures.lure_calls_boosted": "Lure (redstone boost, double reach) calls %s animals:"
 }

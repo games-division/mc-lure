@@ -46,20 +46,20 @@ Different items make separate groups; the groups **take turns**.
 | Each frame holding an item | **+8 blocks** for that item's group (half a chunk each way) |
 | Each **empty** frame | **+8 blocks** for **every** group |
 | Most it can reach | **32 blocks** (four frames) |
-| **Redstone boost** | **Doubles** it (up to **64**): a **lit redstone torch** on top of the head, **or** redstone power into the base (a redstone line, lever, button, pressure plate...). Either one; they don't stack. Cut the power to turn it off. |
+| **Redstone** | With no redstone attached, a lure is **always on**. Attach redstone and it becomes a switch: **on only while it has a signal**, and then it reaches **twice as far** (up to **64**). Redstone means a **redstone torch** on top of the head, or a **redstone line, lever, button, pressure plate, repeater, redstone block...** next to or under the base. Turn the signal off and the lure stops calling. |
 
-Examples: wheat ×1 calls cows from 8 blocks; wheat ×2 from 16; wheat ×1 plus three empty frames from 32; the same with a torch on top from 64.
+Examples: wheat ×1 calls cows from 8 blocks; wheat ×2 from 16; wheat ×1 plus three empty frames from 32; the same with a lit redstone torch on top from 64. Put a lever by the base to switch a lure on and off: off, it calls nothing; on, it reaches twice as far.
 
 ---
 
 ## How it calls
 
-- **Every 30 seconds** it calls **one** mob: **the furthest** one in reach that matches the group whose turn it is. That way it draws animals in from the edges (and out of other paddocks) instead of just keeping the closest ones crowded round.
+- **Every 15 seconds** it calls **one** mob: **the furthest** one in reach that matches the group whose turn it is. That way it draws animals in from the edges (and out of other paddocks) instead of just keeping the closest ones crowded round.
 - The called mob **walks to the lure**, through gates that let it pass.
 - Once it **arrives** it's let go and free to wander. It can be called again later, but being close it won't be the furthest while others are in reach.
 - A mob that makes **no headway for 20 seconds** (a wall, a gate that won't let it through) is **skipped for 5 minutes** and the next furthest is called straight away.
 - Left alone: mobs on **leads**, being **ridden**, pets **told to sit**, and monsters that are **already after a target** (a lure won't call a creeper off you).
-- **Right-click** the lure with an empty hand to see what it calls, how far, whether it's boosted, and what it's calling now.
+- **Right-click** the lure with an empty hand to see what it calls, how far, whether it's boosted or switched off, and what it's calling now.
 
 ---
 
