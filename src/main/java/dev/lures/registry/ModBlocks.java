@@ -18,7 +18,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -29,7 +29,7 @@ public final class ModBlocks {
 
 	private static final ResourceKey<Block> LURE_KEY = ResourceKey.create(Registries.BLOCK, Lures.id("lure"));
 	public static final Block LURE = Registry.register(BuiltInRegistries.BLOCK, LURE_KEY,
-			new LureBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(SoundType.WOOD).noOcclusion().setId(LURE_KEY)));
+			new LureBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.0f).sound(BlockSoundSets.WOOD).noOcclusion().setId(LURE_KEY)));
 	private static final ResourceKey<Item> LURE_ITEM_KEY = ResourceKey.create(Registries.ITEM, Lures.id("lure"));
 	public static final Item LURE_ITEM = Registry.register(BuiltInRegistries.ITEM, LURE_ITEM_KEY,
 			new BlockItem(LURE, new Item.Properties().setId(LURE_ITEM_KEY).useBlockDescriptionPrefix()));

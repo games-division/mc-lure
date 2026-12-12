@@ -5,11 +5,14 @@ package dev.lures.client;
 
 import dev.lures.registry.ModBlocks;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class LuresClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		BlockEntityRendererRegistry.register(ModBlocks.LURE_ENTITY, LureRenderer::new);
+		// 26.4: block entity renderers live in a client registry, keyed by the block entity type's id.
+		Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ModBlocks.LURE_ENTITY), (net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<dev.lures.block.LureBlockEntity, LureRenderer.State>) LureRenderer::new);
 	}
 }
