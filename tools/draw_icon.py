@@ -1,6 +1,6 @@
 """
 Draw the Lures icon: a two-high lure (post and head, frames on the head) on a grass patch under a sky, sound waves
-ringing out from its head, and a few mobs (creeper, pig, sheep) turned to face it. Minecraft-style isometric voxels;
+ringing out from its head, and a few mobs (a pig and a creeper) stepping towards it. Minecraft-style isometric voxels;
 all original pixel art.
 Usage: uv run --with pillow python -I tools/draw_icon.py <out.png>   (writes <out>.png at 1024 px and <out>-512.png)
 """
@@ -65,33 +65,53 @@ frame("z", gunpowder)
 # Mobs behind the lure, turned to face it (their faces on the +x / +z sides, towards the viewer and the lure).
 def creeper(x, z, face="x"):
     GREEN = [(74, 170, 64), (58, 148, 52), (92, 190, 80), (44, 120, 40)]
-    fill(x, G, z, x + 4, G + 6, z + 4, GREEN)            # feet
+    if face == "z":  # stepping towards +z: front feet forward (one lifted), back feet behind
+        fill(x, G + 1, z + 4, x + 2, G + 6, z + 7, GREEN)   # front left, lifted
+        fill(x + 2, G, z + 3, x + 4, G + 6, z + 6, GREEN)   # front right
+        fill(x, G, z - 2, x + 2, G + 6, z + 1, GREEN)       # back left
+        fill(x + 2, G, z - 1, x + 4, G + 6, z + 2, GREEN)   # back right
+    else:
+        fill(x, G, z, x + 4, G + 6, z + 4, GREEN)
     fill(x, G + 6, z, x + 4, G + 18, z + 4, GREEN)       # body
-    fill(x - 2, G + 18, z - 2, x + 6, G + 26, z + 6, GREEN)  # head
+    tilt = (lambda zz: (zz - (z - 2)) // 2) if face == "z" else (lambda zz: 0)
+    pal = [cartoon(c) for c in GREEN[:2]]
+    for xx in range(x - 2, x + 6):                        # head, tilted up towards the lure
+        for zz in range(z - 2, z + 6):
+            for yy in range(G + 18, G + 26):
+                vox[(xx, yy + tilt(zz), zz)] = pal[0] if rng(xx, yy, zz).random() < 0.8 else pal[1]
     BLACK = (24, 24, 24)
     for (a, b) in [(-1, 4), (0, 4), (3, 4), (4, 4), (-1, 5), (0, 5), (3, 5), (4, 5), (1, 2), (2, 2), (1, 3), (2, 3),
                    (0, 1), (3, 1), (0, 0), (3, 0), (1, 1), (2, 1)]:
         if face == "x":
             paint(x + 6 - 1, G + 18 + 1 + b, z + a, BLACK)  # face on +x
         else:
-            paint(x + a, G + 18 + 1 + b, z + 6 - 1, BLACK)  # face on +z
+            paint(x + a, G + 18 + 1 + b + tilt(z + 5), z + 6 - 1, BLACK)  # face on +z
 
 def pig(x, z):
     PINK = [(240, 166, 168), (228, 150, 154), (246, 180, 180)]
-    for (a, c) in [(0, 0), (6, 0), (0, 6), (6, 6)]:
-        fill(x + a, G, z + c, x + a + 2, G + 3, z + c + 2, PINK)
+    # Legs mid-stride towards +x: one front leg reaching forward and lifted, one back leg pushing off behind.
+    fill(x + 7, G + 1, z, x + 9, G + 4, z + 2, PINK)        # front, lifted forward
+    fill(x + 5, G, z + 6, x + 7, G + 3, z + 8, PINK)        # front
+    fill(x + 1, G, z, x + 3, G + 3, z + 2, PINK)            # back
+    fill(x - 1, G, z + 6, x + 1, G + 3, z + 8, PINK)        # back, pushing off
     fill(x, G + 3, z, x + 8, G + 9, z + 8, PINK)                 # body (facing +x: head at the +x end)
-    fill(x + 8, G + 5, z + 1, x + 13, G + 11, z + 7, PINK)        # head
+    tilt = lambda xx: (xx - (x + 8)) // 2                        # head tilted up towards the lure
+    pal = [cartoon(c) for c in PINK[:2]]
+    for xx in range(x + 8, x + 13):
+        for zz in range(z + 1, z + 7):
+            for yy in range(G + 5, G + 11):
+                vox[(xx, yy + tilt(xx), zz)] = pal[0] if rng(xx, yy, zz).random() < 0.8 else pal[1]
+    t = tilt(x + 12)
     for a in range(3, 5):
         for b in range(6, 8):
-            paint(x + 13, G + b, z + a, (214, 120, 128))          # snout
-    paint(x + 13, G + 6, z + 3, (120, 60, 70)); paint(x + 13, G + 6, z + 4, (120, 60, 70))
-    for a in (1, 6):                                              # big round eyes
+            paint(x + 13, G + b + t, z + a, (214, 120, 128))      # snout
+    paint(x + 13, G + 6 + t, z + 3, (120, 60, 70)); paint(x + 13, G + 6 + t, z + 4, (120, 60, 70))
+    for a in (1, 6):                                              # big round eyes, looking up
         o = 1 if a == 1 else -1
         for b in (8, 9):
-            paint(x + 13, G + b, z + a, (24, 24, 24))
-            paint(x + 13, G + b, z + a + o, (250, 250, 250))
-        paint(x + 13, G + 9, z + a, (250, 250, 250))              # catchlight
+            paint(x + 12, G + b + t, z + a, (24, 24, 24))
+            paint(x + 12, G + b + t, z + a + o, (250, 250, 250))
+        paint(x + 12, G + 9 + t, z + a, (250, 250, 250))          # catchlight
 
 def sheep(x, z):
     WOOL = [(236, 236, 230), (222, 222, 216), (246, 246, 240)]
@@ -107,9 +127,8 @@ def sheep(x, z):
             paint(x + 13, G + b, z + zz + o, (250, 250, 250))
         paint(x + 13, G + 10, z + zz, (250, 250, 250))
 
-creeper(34, 6, "z")  # back right, facing +z (towards the lure)
-pig(0, 12)           # left, facing +x
-sheep(6, 34)         # front left, facing +x
+creeper(33, 9, "z")  # right, stepping towards the lure (+z)
+pig(1, 20)           # left, stepping towards the lure (+x)
 
 def render(only=None):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -150,7 +169,7 @@ def outlined(layer, width):
 waves = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 dw = ImageDraw.Draw(waves)
 hx, hy = pt(cx, G + 28, cz)
-for i, (r, a) in enumerate([(120, 255), (176, 200), (232, 140)]):
+for i, (r, a) in enumerate([(110, 255), (150, 200), (190, 140)]):
     box = [hx - r, hy - r, hx + r, hy + r]
     col = (255, 236, 120, a)
     ink = (34, 26, 22, a)

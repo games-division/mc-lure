@@ -3,7 +3,7 @@
 Lures for Minecraft 26.3 (Fabric). Requires Fabric Loader 0.20.1+, Fabric API and Java 25.
 
 ## 0.1.1 (2026-12-12)
-- **Mod icon**: a lure on a patch of grass, sound waves ringing from its head, with a sheep, a pig and a creeper turned to face it (cartoon pixel art, 512 px).
+- **Mod icon**: a lure on a patch of grass, sound waves ringing from its head, with a pig and a creeper stepping towards it, heads tilted up (cartoon pixel art, 512 px).
 
 ## 0.1.0 (2026-12-12)
 - First version, split out of Animal Breeder (its lure, 0.6.0 to 0.8.0) so it can be used on its own.
