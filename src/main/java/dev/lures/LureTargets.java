@@ -65,6 +65,11 @@ public final class LureTargets {
 		if (m instanceof Animal a) {
 			return Frames.matches(a, item);
 		}
-		return !AnimalKeys.animalsFor(item).isEmpty() ? false : MONSTERS.getOrDefault(item.getItem(), List.of()).contains(m.getType());
+		return monstersFor(item).contains(m.getType());
+	}
+
+	/** The hostile mobs this framed item calls: none for an animal's key item. */
+	static List<EntityType<?>> monstersFor(ItemStack item) {
+		return !AnimalKeys.animalsFor(item).isEmpty() ? List.of() : MONSTERS.getOrDefault(item.getItem(), List.of());
 	}
 }
