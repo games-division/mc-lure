@@ -46,8 +46,8 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 	public static final int MAX_HEIGHT = 4;
 	public static final int PERIOD = 300; // 15 s between calls (owner, 2026-12-12; was 30 s)
 	private static final int ARRIVED = 3;
-	private static final int PATIENCE = 400; // 20 s to make headway
-	private static final int GIVE_UP_FOR = 6000; // 5 min
+	static final int PATIENCE = 400; // 20 s to make headway
+	static final int GIVE_UP_FOR = 6000; // 5 min
 
 	private final Frames frames = new Frames();
 	private UUID called;
@@ -110,10 +110,14 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 
 	/** Each framed item and how many frames hold it, in the order first seen. */
 	private Map<Item, Integer> groups(List<LureBlockEntity> stack) {
+		return groupsOf(stack.stream().map(be -> be.frames).toList());
+	}
+
+	static Map<Item, Integer> groupsOf(List<Frames> stack) {
 		Map<Item, Integer> g = new LinkedHashMap<>();
-		for (LureBlockEntity be : stack) {
+		for (Frames fr : stack) {
 			for (Direction d : Direction.Plane.HORIZONTAL) {
-				ItemStack f = be.frames.item(d);
+				ItemStack f = fr.item(d);
 				if (!f.isEmpty()) {
 					g.merge(f.getItem(), 1, Integer::sum);
 				}
@@ -159,10 +163,14 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 
 	/** Frames on the stack with nothing in them: each one amplifies every item group (owner, 2026-12-12). */
 	private static int emptyFrames(List<LureBlockEntity> stack) {
+		return emptyFramesOf(stack.stream().map(be -> be.frames).toList());
+	}
+
+	static int emptyFramesOf(List<Frames> stack) {
 		int n = 0;
-		for (LureBlockEntity be : stack) {
+		for (Frames fr : stack) {
 			for (Direction d : Direction.Plane.HORIZONTAL) {
-				if (be.frames.has(d) && be.frames.item(d).isEmpty()) {
+				if (fr.has(d) && fr.item(d).isEmpty()) {
 					n++;
 				}
 			}
@@ -172,7 +180,16 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 
 	/** Reach for an item group: 8 blocks per frame holding that item and per empty frame, up to 32; doubled by redstone. */
 	private int range(List<LureBlockEntity> stack, int frames) {
-		return Math.min(MAX_RANGE, RANGE_PER_FRAME * (frames + emptyFrames(stack))) * (boosted(stack) ? BOOST : 1);
+		return reach(frames, emptyFrames(stack), boosted(stack));
+	}
+
+	static int reach(int groupFrames, int emptyFrames, boolean boosted) {
+		return Math.min(MAX_RANGE, RANGE_PER_FRAME * (groupFrames + emptyFrames)) * (boosted ? BOOST : 1);
+	}
+
+	/** Height picks the age: one block calls young mobs, two or more grown ones. */
+	static boolean callsGrown(int height) {
+		return height >= 2;
 	}
 
 	// ---- calling -------------------------------------------------------------------------------------------
@@ -198,7 +215,7 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 			if (!g.isEmpty()) {
 				List<Item> items = new ArrayList<>(g.keySet());
 				Item item = items.get(Math.floorMod(turn++, items.size()));
-				callFurthest(level, pos, now, new ItemStack(item), range(stack, g.get(item)), stack.size() >= 2);
+				callFurthest(level, pos, now, new ItemStack(item), range(stack, g.get(item)), callsGrown(stack.size()));
 			}
 			nextCall = now + PERIOD;
 		}
@@ -255,7 +272,7 @@ public class LureBlockEntity extends BlockEntity implements Frames.Holder {
 	public Component status(ServerLevel level) {
 		List<LureBlockEntity> stack = stack();
 		Map<Item, Integer> g = groups(stack);
-		Component age = Component.translatable(stack.size() >= 2 ? "status.lures.lure_adults" : "status.lures.lure_young");
+		Component age = Component.translatable(callsGrown(stack.size()) ? "status.lures.lure_adults" : "status.lures.lure_young");
 		if (off(stack)) {
 			return Component.translatable("status.lures.lure_off", age);
 		}
